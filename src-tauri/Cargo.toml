@@ -1,0 +1,18 @@
+[package]
+name = "atlante"
+version = "1.0.0"
+description = "Atlante® — Mondo narrativo e scrittura, locale e nativo su Apple Silicon"
+authors = ["Darkray001"]
+license = "MIT"
+edition = "2021"
+
+[lib]
+name = "atlante_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# macos-private-api: abilita titleBarStyle Overlay / hiddenTitle in Tauri v2.
+tauri = { version = "2", features = ["macos-private-api"] }
