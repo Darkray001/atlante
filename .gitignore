@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.DS_Store
+tsconfig.tsbuildinfo
+# Build nativi Tauri (ricostruibili con npm run build:mac)
+src-tauri/target/
+src-tauri/gen/

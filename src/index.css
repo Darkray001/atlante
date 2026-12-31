@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+html.dark { color-scheme: dark; }
+body { font-family: Inter, system-ui, sans-serif; }
+
+/* Editor prose */
+.prose-atlante { outline: none; }
+.prose-atlante p { margin: 0 0 1em; line-height: 1.75; }
+.prose-atlante h1 { font-size: 1.9em; font-weight: 600; margin: 1.2em 0 .5em; line-height: 1.25; }
+.prose-atlante h2 { font-size: 1.45em; font-weight: 600; margin: 1.25em 0 .45em; line-height: 1.3; }
+.prose-atlante h3 { font-size: 1.2em; font-weight: 600; margin: 1.1em 0 .4em; }
+.prose-atlante ul { list-style: disc; padding-left: 1.4em; margin: 0 0 1em; }
+.prose-atlante ol { list-style: decimal; padding-left: 1.4em; margin: 0 0 1em; }
+.prose-atlante li { margin: .25em 0; line-height: 1.7; }
+.prose-atlante blockquote {
+  border-left: 3px solid #EAE6DF; padding:.2em 0 .2em 1em; margin: 0 0 1em; color: #6b675f; font-style: italic;
+}
+html.dark .prose-atlante blockquote { border-color: #2C2B28; color: #a8a49b; }
+.prose-atlante hr { border: none; text-align: center; margin: 1.8em 0; }
+.prose-atlante hr::after { content: '* * *'; letter-spacing: .35em; color: #9a958a; font-size: .9em; }
+.prose-atlante table { border-collapse: collapse; width: 100%; margin: 0 0 1em; font-size: .92em; }
+.prose-atlante th, .prose-atlante td { border: 1px solid #EAE6DF; padding: .45em .7em; }
+html.dark .prose-atlante th, html.dark .prose-atlante td { border-color: #2C2B28; }
+.prose-atlante img { max-width: 100%; border-radius: 10px; margin: .5em 0 1em; }
+.prose-atlante a { color: #7C6AAE; text-decoration: underline; text-underline-offset: 3px; }
+.prose-atlante .is-editor-empty:first-child::before {
+  content: attr(data-placeholder); float: left; color: #b3aea4; pointer-events: none; height: 0;
+}
+.entity-link {
+  color: #6D5CA8 !important; text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer;
+  background: rgba(124,106,174,.10); border-radius: 3px; padding: 0 1px;
+}
+html.dark .entity-link { color: #B9A8E8 !important; background: rgba(185,168,232,.14); }
+.entity-deco-known {
+  text-decoration: underline dotted #A79BCE 1.5px; text-underline-offset: 4px; cursor: pointer; border-radius: 2px;
+}
+.entity-deco-new {
+  text-decoration: underline wavy #D9A441 1px; text-underline-offset: 4px; cursor: pointer;
+  background: rgba(217,164,65,.10); border-radius: 2px; padding: 0 1px;
+}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(120,115,105,.28); border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+.fade-in { animation: fadeIn .16s ease both; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(3px);} to { opacity: 1; transform: none;} }
+.pop-in { animation: popIn .14s ease both; }
+@keyframes popIn { from { opacity: 0; transform: translateY(4px) scale(.985);} to { opacity: 1; transform: none;} }
+.dragging { opacity: .45; }
+
+/* ------------------------------------------------------------------ */
+/* macOS Apple Silicon: rendering nitido, 120Hz, zero-jank             */
+/* ------------------------------------------------------------------ */
+html { -webkit-text-size-adjust: 100%; }
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+/* Contenimento overscroll: lo scroll a due dita resta dentro il pannello
+   (sidebar, canvas, inspector) e non fa rimbalzare l'intera chrome. */
+.scroll-contain { overscroll-behavior: contain; }
+
+/* Liste lunghe (schede, capitoli, indice, menzioni): salta il rendering
+   fuori viewport mantenendo lo scroll a 120fps su ProMotion. */
+.cv-auto { content-visibility: auto; contain-intrinsic-size: auto 46px; }
+.cv-auto-tall { content-visibility: auto; contain-intrinsic-size: auto 76px; }
+
+/* Animazioni GPU-composite: solo transform/opacity, 120-160ms
+   cubic-bezier(0.22, 0.9, 0.24, 1) — mai width/height/top/left. */
+@keyframes atlante-panel-left {
+  from { transform: translateX(-14px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes atlante-panel-right {
+  from { transform: translateX(14px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes atlante-pop {
+  from { transform: scale(0.97) translateY(4px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+@keyframes atlante-fade-up {
+  from { transform: translateY(6px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.anim-panel-left { animation: atlante-panel-left 150ms cubic-bezier(0.22, 0.9, 0.24, 1) both; }
+.anim-panel-right { animation: atlante-panel-right 150ms cubic-bezier(0.22, 0.9, 0.24, 1) both; }
+.anim-pop { animation: atlante-pop 140ms cubic-bezier(0.22, 0.9, 0.24, 1) both; transform-origin: top center; }
+.anim-fade-up { animation: atlante-fade-up 150ms cubic-bezier(0.22, 0.9, 0.24, 1) both; }
+
+/* Transizione standard per controlli (solo proprietà composite) */
+.gpu-transition { transition: transform 140ms cubic-bezier(0.22, 0.9, 0.24, 1), opacity 140ms cubic-bezier(0.22, 0.9, 0.24, 1), background-color 140ms ease, border-color 140ms ease, color 140ms ease; }
+
+/* Area sicura per la titlebar overlay di Tauri/macOS (tastierino semaforo):
+   il namespace attiva solo dentro il wrapper desktop. */
+.tauri-safe-top { padding-top: 28px; }
+
+/* Richiesta di sistema: movimento ridotto (macOS Impostazioni > Accessibilità) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
